@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResNova — Admin Panel</title>
+<style>
+:root{--blue:#0756c9;--ink:#172b4d;--muted:#64748b;--line:#dbe5f1;--bg:#f5f8fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,Arial,sans-serif}
+header{min-height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:14px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:850}.logo span{color:var(--blue)}a{color:#1759a6;text-decoration:none}
+.topright{display:flex;align-items:center;gap:14px}select,input{font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff;color:var(--ink)}
+main{max-width:1150px;margin:32px auto;padding:0 20px}h1{margin:5px 0;font-size:34px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px #1c4d7a08}.box strong{display:block;font-size:27px;margin-top:7px}
+button,.tool{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover,.tool:hover{background:#0646a5}.light{background:#eaf2fc;color:#1759a6;border:1px solid #c9dcf4}.light:hover{background:#d9e9fc}
+.tools{display:flex;gap:12px;flex-wrap:wrap}.tool{background:#eaf2fc;border:1px solid #c9dcf4;color:#1759a6;padding:13px 16px}
+.statcard{cursor:pointer;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);font-weight:400;display:block;width:100%}.statcard:hover{background:#f3f8ff}.statcard strong{color:var(--blue)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}.status{display:inline-block;background:#fff4d6;color:#8a5b00;padding:3px 9px;border-radius:20px;font-size:11px}.status.approved{background:#e4f7ec;color:#187443}.status.revision{background:#eaf2fc;color:#1759a6}.status.rejected{background:#fde8e8;color:#a12b2b}
+.empty{padding:24px;text-align:center;color:var(--muted)}.tablewrap{overflow:auto}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:12px 14px}main{margin:20px auto}table{min-width:650px}}
+</style></head><body>
+<header><div class="logo">Res<span>Nova</span> <span style="color:#64748b;font-size:13px;font-weight:600">/ <span data-i="admin">Admin</span></span></div>
+<div class="topright"><select id="language" aria-label="Language"><option value="kz">Қазақша</option><option value="en">English</option><option value="ru">Русский</option></select><a href="index.html" id="back">← Back to website</a></div></header>
+<main><div class="muted" data-i="eyebrow">PLATFORM MANAGEMENT</div><h1 data-i="title">Admin Panel</h1><p class="muted" data-i="subtitle">Review research submissions and manage the platform interface.</p>
+<div class="grid">
+<button class="box statcard" data-filter="Pending"><span class="muted" data-i="pending">Pending review</span><strong id="pending">0</strong></button>
+<button class="box statcard" data-filter="Approved"><span class="muted" data-i="approved">Approved</span><strong id="approved">0</strong></button>
+<button class="box statcard" data-filter="Revision Required"><span class="muted" data-i="revision">Revision requested</span><strong id="revision">0</strong></button>
+<button class="box statcard" id="reportsBtn"><span class="muted" data-i="reports">Reports</span><strong id="reports">0</strong></button>
+</div>
+<section class="box" style="margin:22px 0"><h2 style="margin-top:0" data-i="toolsTitle">Admin tools</h2><div class="tools">
+<a class="tool" href="admin.html"><span aria-hidden="true">▦</span><span data-i="adminTool">Admin Panel</span></a>
+<a class="tool" href="html-panel.html"><span aria-hidden="true">⌘</span><span data-i="htmlTool">HTML Panel</span></a>
+</div></section>
+<section class="box" style="margin:22px 0">
+  <h2 style="margin-top:0">24/7 Cloud Database &amp; Backup (Supabase / JSON)</h2>
+  <p class="muted" style="font-size:13px;margin-top:0;">Деректер жоғалмас үшін JSON резерв көшірмесін жүктеп/қайта жүктеңіз немесе 24/7 ортақ база үшін Supabase параметрлерін сақтаңыз.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px;">
+    <input id="sbUrl" type="url" placeholder="https://xxxx.supabase.co">
+    <input id="sbKey" type="password" placeholder="Supabase anon public key">
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button type="button" id="saveSbConfig">Save Cloud Config</button>
+    <button type="button" class="light" id="exportDataBtn">Export JSON Backup</button>
+    <label class="tool" style="cursor:pointer;padding:9px 14px;font-size:14px;">Import JSON <input type="file" id="importDataFile" accept=".json,application/json" style="display:none;"></label>
+  </div>
+  <div id="sbStatus" class="muted" style="font-size:12px;margin-top:10px;"></div>
+</section>
+<section class="box"><h2 style="margin-top:0" data-i="queue">Moderation queue</h2>
+<div class="toolbar"><input id="filterSearch" type="search" data-placeholder="search" placeholder="Search by title or author"><select id="statusFilter"><option value="all" data-i="all">All statuses</option><option value="Pending" data-i="pendingOpt">Pending</option><option value="Approved" data-i="approvedOpt">Approved</option><option value="Revision Required" data-i="revisionOpt">Revision required</option><option value="Rejected" data-i="rejectedOpt">Rejected</option></select><button class="light" id="resetFilter" data-i="reset">Reset</button></div>
+<div class="tablewrap"><table><thead><tr><th data-i="research">Research</th><th data-i="author">Author</th><th data-i="date">Submitted</th><th data-i="status">Status</th><th data-i="action">Action</th></tr></thead><tbody id="queue"></tbody></table></div><div id="empty" class="empty" hidden></div>
+</section>
+<footer style="margin-top: 32px; padding: 16px 0; text-align: center; color: var(--muted); font-size: 13px;">founder: Assel Serikbay</footer>
+</main>
+<script>
+(()=>{
+  const CFG_KEY='resnova_supabase_cfg';
+  const $=s=>document.querySelector(s);
+  const loadCfg=()=>{try{return JSON.parse(localStorage.getItem(CFG_KEY)||'{}')}catch{return{}}};
+  const cfg=loadCfg();
+  if($('#sbUrl')&&cfg.url)$('#sbUrl').value=cfg.url;
+  if($('#sbKey')&&cfg.key)$('#sbKey').value=cfg.key;
+  const setStatus=msg=>{if($('#sbStatus'))$('#sbStatus').textContent=msg};
+  setStatus(cfg.url?'Cloud config saved locally.':'Local browser mode active. Export/import JSON backup anytime.');
+  $('#saveSbConfig')?.addEventListener('click',()=>{
+    const url=$('#sbUrl')?.value.trim()||'';
+    const key=$('#sbKey')?.value.trim()||'';
+    localStorage.setItem(CFG_KEY,JSON.stringify({url,key}));
+    setStatus(url&&key?'Supabase settings saved!':'Cleared Supabase settings.');
+    if(typeof render==='function')render();
+  });
+  $('#exportDataBtn')?.addEventListener('click',()=>{
+    const data={
+      exportedAt:new Date().toISOString(),
+      submissions:JSON.parse(localStorage.getItem('resnova_v6_submissions')||'[]'),
+      bookmarks:JSON.parse(localStorage.getItem('resnova_v6_bookmarks')||'[]'),
+      notifications:JSON.parse(localStorage.getItem('resnova_v6_notifications')||'[]')
+    };
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='resnova-backup.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  $('#importDataFile')?.addEventListener('change',e=>{
+    const f=e.target.files?.[0];
+    if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const parsed=JSON.parse(r.result);
+        if(Array.isArray(parsed.submissions))localStorage.setItem('resnova_v6_submissions',JSON.stringify(parsed.submissions));
+        if(Array.isArray(parsed.bookmarks))localStorage.setItem('resnova_v6_bookmarks',JSON.stringify(parsed.bookmarks));
+        if(Array.isArray(parsed.notifications))localStorage.setItem('resnova_v6_notifications',JSON.stringify(parsed.notifications));
+        if(typeof render==='function')render();
+        setStatus('JSON backup imported successfully!');
+      }catch{alert('Invalid JSON file.');}
+    };
+    r.readAsText(f);
+  });
+})();
+</script>
+
+<script>
+const I={
+en:{admin:'Admin',eyebrow:'PLATFORM MANAGEMENT',title:'Admin Panel',subtitle:'Review research submissions and manage the platform interface.',back:'← Back to website',pending:'Pending review',approved:'Approved',revision:'Revision requested',reports:'Reports',toolsTitle:'Admin tools',adminTool:'Admin Panel',htmlTool:'HTML Panel',queue:'Moderation queue',search:'Search by title or author',all:'All statuses',pendingOpt:'Pending',approvedOpt:'Approved',revisionOpt:'Revision required',rejectedOpt:'Rejected',reset:'Reset',research:'Research',author:'Author',date:'Submitted',status:'Status',action:'Action',review:'Review',view:'View',noItems:'No submissions match this filter.',noSubmissions:'No research submissions yet.',ask:'Choose action: approve, revision, reject, or view',invalid:'Enter approve, revision, reject, or view.',approveCmd:'approve',revisionCmd:'revision',rejectCmd:'reject',viewCmd:'view',note:'Optional note for the author:',saved:'Moderation decision saved.',reportsEmpty:'There are currently no reports.',reportText:'Reports are not connected to a reporting backend yet.',statPending:'Pending',statApproved:'Approved',statRevision:'Revision required',statRejected:'Rejected'},
+kz:{admin:'Әкімші',eyebrow:'ПЛАТФОРМАНЫ БАСҚАРУ',title:'Әкімші панелі',subtitle:'Зерттеу жұмыстарын тексеріп, платформа мазмұнын басқарыңыз.',back:'← Сайтқа оралу',pending:'Тексеруді күтуде',approved:'Мақұлданды',revision:'Түзету сұралды',reports:'Шағымдар',toolsTitle:'Әкімші құралдары',adminTool:'Әкімші панелі',htmlTool:'HTML панелі',queue:'Модерация кезегі',search:'Тақырып немесе автор бойынша іздеу',all:'Барлық мәртебе',pendingOpt:'Тексерілуде',approvedOpt:'Мақұлданды',revisionOpt:'Түзету қажет',rejectedOpt:'Қабылданбады',reset:'Тазарту',research:'Зерттеу',author:'Автор',date:'Жіберілген күні',status:'Мәртебесі',action:'Әрекет',review:'Тексеру',view:'Қарау',noItems:'Бұл сүзгіге сәйкес зерттеу табылмады.',noSubmissions:'Әзірге зерттеу жіберілмеген.',ask:'Әрекетті таңдаңыз: мақұлдау, түзету, қабылдамау немесе қарау',invalid:'Мақұлдау, түзету, қабылдамау немесе қарау деп енгізіңіз.',approveCmd:'мақұлдау',revisionCmd:'түзету',rejectCmd:'қабылдамау',viewCmd:'қарау',note:'Авторға арналған қосымша ескерту (міндетті емес):',saved:'Модерация шешімі сақталды.',reportsEmpty:'Қазір шағымдар жоқ.',reportText:'Шағымдар жүйесі әзірге серверге қосылмаған.',statPending:'Тексерілуде',statApproved:'Мақұлданды',statRevision:'Түзету қажет',statRejected:'Қабылданбады'},
+ru:{admin:'Администратор',eyebrow:'УПРАВЛЕНИЕ ПЛАТФОРМОЙ',title:'Панель администратора',subtitle:'Проверяйте исследования и управляйте платформой.',back:'← На сайт',pending:'Ожидают проверки',approved:'Одобрено',revision:'Запрошены исправления',reports:'Жалобы',toolsTitle:'Инструменты администратора',adminTool:'Панель администратора',htmlTool:'HTML-панель',queue:'Очередь модерации',search:'Поиск по названию или автору',all:'Все статусы',pendingOpt:'Ожидает проверки',approvedOpt:'Одобрено',revisionOpt:'Нужны исправления',rejectedOpt:'Отклонено',reset:'Сбросить',research:'Исследование',author:'Автор',date:'Дата отправки',status:'Статус',action:'Действие',review:'Проверить',view:'Просмотр',noItems:'Нет исследований по выбранному фильтру.',noSubmissions:'Исследований пока нет.',ask:'Выберите действие: одобрить, исправить, отклонить или открыть',invalid:'Введите: одобрить, исправить, отклонить или открыть.',approveCmd:'одобрить',revisionCmd:'исправить',rejectCmd:'отклонить',viewCmd:'открыть',note:'Комментарий автору (необязательно):',saved:'Решение модерации сохранено.',reportsEmpty:'Жалоб пока нет.',reportText:'Система жалоб пока не подключена к серверу.',statPending:'Ожидает',statApproved:'Одобрено',statRevision:'Исправления',statRejected:'Отклонено'}
+};
+const key='resnova_v6_submissions';
+let lang=localStorage.getItem('resnova_language')||'en';
+const $=s=>document.querySelector(s), read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}}, write=x=>localStorage.setItem(key,JSON.stringify(x));
+function t(k){return I[lang][k]||I.en[k]||k}
+function setLang(v){lang=v;localStorage.setItem('resnova_language',v);document.documentElement.lang=v==='kz'?'kk':v;$('#language').value=v;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));document.querySelectorAll('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));document.title='ResNova — '+t('title');render()}
+function render(){
+ const items=read();const count=s=>items.filter(x=>(x.status||'Pending')===s).length;
+ $('#pending').textContent=count('Pending');$('#approved').textContent=count('Approved');$('#revision').textContent=count('Revision Required');$('#reports').textContent=0;
+ const q=$('#filterSearch').value.toLowerCase(), f=$('#statusFilter').value;
+ const rows=items.filter(x=>(f==='all'||(x.status||'Pending')===f)&&(`${x.title||''} ${x.author||''}`).toLowerCase().includes(q));
+ $('#queue').innerHTML=rows.map((x)=>{const idx=items.indexOf(x),status=x.status||'Pending',cls=status==='Approved'?'approved':status==='Rejected'?'rejected':status==='Revision Required'?'revision':'';const shownStatus=({Pending:t('pendingOpt'),Approved:t('approvedOpt'),'Revision Required':t('revisionOpt'),Rejected:t('rejectedOpt')})[status]||status;return `<tr><td><b>${esc(x.title||'Untitled')}</b><br><small>${esc(x.category||'')}</small></td><td>${esc(x.author||'—')}</td><td>${esc(x.date||'—')}</td><td><span class="status ${cls}">${esc(shownStatus)}</span></td><td><button class="light" onclick="review(${idx})">${t('review')}</button> <button class="light" onclick="viewItem(${idx})">${t('view')}</button></td></tr>`}).join('');
+ $('#empty').hidden=rows.length>0;$('#empty').textContent=items.length?t('noItems'):t('noSubmissions');
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.review=function(i){const items=read(),x=items[i];if(!x)return;let choice=prompt(t('ask'),t('approveCmd'));if(!choice)return;choice=choice.toLowerCase().trim();if(choice===t('viewCmd')){viewItem(i);return}const map={[t('approveCmd')]:'Approved',[t('revisionCmd')]:'Revision Required',[t('rejectCmd')]:'Rejected'};if(!map[choice]){alert(t('invalid'));return}x.status=map[choice];x.moderatedAt=new Date().toISOString();const note=prompt(t('note'),'');if(note)x.moderationNote=note;write(items);render();alert(t('saved'))};
+window.viewItem=function(i){const x=read()[i];if(!x)return;alert(`${x.title||''}\n\n${x.abstract||''}\n\n${t('author')}: ${x.author||''}\n${t('status')}: ${x.status||'Pending'}`)};
+$('#language').addEventListener('change',e=>setLang(e.target.value));
+$('#filterSearch').addEventListener('input',render);$('#statusFilter').addEventListener('change',render);
+$('#resetFilter').addEventListener('click',()=>{$('#filterSearch').value='';$('#statusFilter').value='all';render()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{$('#statusFilter').value=b.dataset.filter;render()}));
+$('#reportsBtn').addEventListener('click',()=>alert(t('reportText')));
+setLang(lang);
+</script></body></html>

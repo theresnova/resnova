@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ResNova — an open research community for sharing and discovering knowledge."><meta name="theme-color" content="#f5f8fc">
+<title>ResNova | Global Research Network</title>
+<style>
+:root{--bg:#090e1d;--panel:#111a2d;--panel2:#17233b;--line:#263653;--text:#eef3ff;--muted:#9eabc4;--purple:#a99aff;--cyan:#80d7dc;--green:#8bd6b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--purple);color:#111326;font-weight:700}.secondary{background:#202d49;color:var(--text);border:1px solid var(--line)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}input,select,textarea{width:100%;background:#0b1426;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#0c1425;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}.logo{font-size:24px;font-weight:850;letter-spacing:.04em;margin:0 10px 4px}.logo span{color:var(--purple)}.tagline{font-size:10px;letter-spacing:.17em;color:var(--muted);margin:0 10px 30px}.navlabel{font-size:10px;color:#71809c;letter-spacing:.14em;margin:20px 10px 8px}.nav button{display:flex;width:100%;text-align:left;gap:12px;align-items:center;background:transparent;color:#b7c3d9;border:0;padding:10px 12px;margin:3px 0;font-weight:500}.nav button.active,.nav button:hover{background:#1a2540;color:white;border-radius:9px}.nav .ico{width:18px;color:var(--purple)}.sidebottom{position:absolute;bottom:18px;left:22px;right:22px;color:var(--muted);font-size:12px}.main{min-width:0}.top{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:14px}.search{max-width:440px}.topright{display:flex;align-items:center;gap:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#554b88;color:white;font-weight:800}.content{max-width:1280px;margin:auto;padding:30px 32px 70px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.eyebrow{font-size:11px;color:var(--purple);letter-spacing:.16em;font-weight:800}.welcome h1{font-size:30px;line-height:1.15;margin:7px 0}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.stat .trend{font-size:11px;color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.sectionhead h2{font-size:17px;margin:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.paper{background:#0d172a;border:1px solid var(--line);border-radius:12px;padding:16px}.paper h3{font-size:15px;line-height:1.35;margin:10px 0 7px}.paper p{font-size:12px;color:var(--muted);margin:0 0 12px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#28244a;color:#d5ceff;font-size:10px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}.rightstack{display:grid;gap:14px;align-content:start}.activity{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:6px;flex:none}.quick{display:grid;gap:9px}.quick button{text-align:left}.page{display:none}.page.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:#c8d2e6;font-size:12px;margin:0 0 6px}.field.full{grid-column:1/-1}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:12px 9px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-weight:600}.status{border-radius:20px;padding:4px 8px;background:#29244a;color:#d5ceff;font-size:10px}.profilehead{display:flex;align-items:center;gap:16px}.bigavatar{width:65px;height:65px;border-radius:50%;background:#51477e;display:grid;place-items:center;font-size:23px}.empty{padding:30px;text-align:center;color:var(--muted)}.notice{font-size:11px;color:#d6c9a0;background:#2b2619;border:1px solid #50452a;padding:12px;border-radius:10px;margin-top:18px}.modal{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modalbox{max-width:470px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:23px}.modalbox h2{margin-top:0}.close{float:right;background:transparent;color:var(--muted);padding:0 5px}.mobilebrand{display:none}
+@media(max-width:900px){.shell{grid-template-columns:75px 1fr}.side{padding:18px 9px}.logo{font-size:0;margin:0 10px 28px}.logo:first-letter{font-size:24px}.tagline,.navlabel,.nav button .txt,.sidebottom{display:none}.nav button{justify-content:center;padding:12px 4px}.nav .ico{font-size:18px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.shell{display:block}.side{height:auto;position:relative;padding:10px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:19px;margin:0}.logo:first-letter{font-size:inherit}.nav{display:flex;overflow:auto}.nav button{width:auto;padding:8px}.nav button .txt{display:none}.top{padding:0 14px;height:60px}.top .search{max-width:55%}.content{padding:20px 14px}.welcome{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{gap:8px}.stat strong{font-size:21px}}
+
+/* ResNova v6 improvements */
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.paper .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.paper .card-actions button{font-size:12px;padding:8px 10px}
+.notice{line-height:1.6}
+.status.pending{background:#3a321c;color:#f4d88a}
+.status.approved{background:#173b30;color:#9ce4c0}
+.status.rejected{background:#43252d;color:#ffb1bc}
+.status.revision{background:#25364a;color:#a9d8ff}
+.queue-list{display:grid;gap:12px;margin-top:16px}
+.queue-item{background:#0d172a;border:1px solid var(--line);border-radius:12px;padding:15px}
+.queue-item h3{margin:5px 0;font-size:15px}
+.queue-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.queue-actions button{font-size:12px;padding:8px 10px}
+.inline-note{font-size:12px;color:var(--muted);margin-top:10px}
+#notificationsList .activity{align-items:flex-start}
+#notificationsList .activity:last-child{border-bottom:0}
+@media(max-width:620px){.queue-actions button{flex:1}.topright{gap:7px}.topright .avatar{display:none}}
+
+
+/* ResNova white + blue theme */
+:root{--bg:#f5f8fc;--panel:#ffffff;--panel2:#ffffff;--line:#dbe5f1;--text:#172b4d;--muted:#64748b;--purple:#1769d2;--cyan:#4b9cf5;--green:#16845b}
+body{background:var(--bg);color:var(--text)}
+button{background:#1769d2;color:#fff;box-shadow:0 1px 2px #0b3b7718}
+button:hover{background:#0f56b5}
+.secondary{background:#eaf2fc;color:#1759a6;border:1px solid #c9dcf4}
+.ghost{background:#fff;color:#245b9b;border:1px solid #cbd9e9}
+input,select,textarea{background:#fff;color:#172b4d;border:1px solid #cbd8e8}
+.side{background:#fff;border-right:1px solid #dbe5f1}
+.logo span,.nav .ico,.eyebrow{color:#1769d2}
+.nav button{color:#526782}
+.nav button.active,.nav button:hover{background:#eaf2fc;color:#124f9a}
+.top{border-bottom:1px solid #dbe5f1;background:#fff}
+.avatar,.bigavatar{background:#dceafe;color:#1456a5}
+.panel{background:#fff;border-color:#dbe5f1;box-shadow:0 2px 10px #1c4d7a08}
+.paper,.queue-item{background:#f9fbfe;border-color:#dbe5f1}
+.pill,.status{background:#e7f0fd;color:#1759a6}
+.status.pending{background:#fff4d6;color:#8a5b00}
+.status.approved{background:#e2f6ec;color:#176b43}
+.status.rejected{background:#fde8eb;color:#a52b42}
+.status.revision{background:#e6f2ff;color:#205e9c}
+.notice{background:#fff8e7;color:#765a19;border-color:#f0dfb2}
+.modalbox{background:#fff;border-color:#dbe5f1}
+
+
+:root{--bg:#f5f8fc;--panel:#ffffff;--panel2:#edf4fc;--line:#dbe5f1;--text:#172b4d;--muted:#64748b;--purple:#0756c9;--cyan:#1769d2;--green:#187443}
+body{background:var(--bg);color:var(--text)}
+input,select,textarea{background:#fff;color:var(--text);border-color:var(--line)}
+.side{background:#fff;border-color:var(--line)}
+.nav button{color:#475569}
+.nav button.active,.nav button:hover{background:#eaf2fc;color:#0756c9}
+.nav .ico,.logo span{color:#0756c9}
+.top{background:#fff;border-color:var(--line)}
+.secondary{background:#eaf2fc;color:#1759a6;border-color:#c9dcf4}
+.ghost{color:#1759a6;border-color:#dbe5f1}
+.avatar{background:#0756c9;color:#fff}
+.panel,.stat,.card,.research-card,.modalbox{background:#fff;color:var(--text);border-color:var(--line)}
+.status{background:#eaf2fc;color:#1759a6}
+.sidebottom,.tagline,.navlabel{color:#64748b}
+</style><meta name="keywords" content="ResNova, open research, academic papers, researchers, Assel Serikbay">
+<meta name="author" content="Assel Serikbay">
+<meta property="og:title" content="ResNova | Global Research Network">
+<meta property="og:description" content="ResNova — an open research community for sharing and discovering knowledge. Founded by Assel Serikbay.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ResNova",
+  "description": "ResNova — an open research community for sharing and discovering knowledge.",
+  "founder": {
+    "@type": "Person",
+    "name": "Assel Serikbay"
+  }
+}
+</script>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div><div class="logo">Res<span>Nova</span></div><div class="tagline">GLOBAL RESEARCH NETWORK</div>
+<nav class="nav">
+<div class="navlabel">WORKSPACE</div>
+<button class="active" data-page="home"><span class="ico">⌂</span><span class="txt">Overview</span></button>
+<button data-page="library"><span class="ico">▤</span><span class="txt">Research Library</span></button>
+<button data-page="researchers"><span class="ico">♙</span><span class="txt">Researchers</span></button>
+<button data-page="submit"><span class="ico">＋</span><span class="txt">Submit Research</span></button>
+<div class="navlabel">PERSONAL</div>
+<button data-page="profile"><span class="ico">◉</span><span class="txt">My Profile</span></button>
+<button data-page="bookmarks"><span class="ico">☆</span><span class="txt">Bookmarks</span></button>
+<button data-page="notifications"><span class="ico">♧</span><span class="txt">Notifications</span></button>
+<div class="navlabel">PLATFORM</div>
+<button data-page="about"><span class="ico">ⓘ</span><span class="txt">About ResNova</span></button>
+
+
+</nav></div>
+<div class="sidebottom">Research without borders.<br>Founder: Serikbay Assel</div>
+</aside>
+<div class="main">
+<header class="top"><input class="search" id="globalSearch" placeholder="Search research, topics, authors…"><div class="topright"><select id="language" style="width:auto" aria-label="Language"><option value="en">EN</option><option value="kz">KZ</option><option value="ru">RU</option></select><button class="ghost" onclick="showModal('login')">Sign in</button><div class="avatar">A</div></div></header>
+<main class="content">
+<section class="page active" id="home">
+<div class="welcome"><div><div class="eyebrow">GLOBAL RESEARCH NETWORK</div><h1>Research without borders.</h1><div class="muted">Discover knowledge. Share ideas. Connect researchers worldwide.</div></div><button onclick="go('submit')">＋ Submit research</button></div>
+<div class="stats">
+<div class="panel stat"><small>Example: published research</small><strong>12,480</strong><span class="trend">↑ 8.4% this month</span></div>
+<div class="panel stat"><small>Example: researchers</small><strong>4,260</strong><span class="trend">↑ 5.2% this month</span></div>
+<div class="panel stat"><small>Example: countries</small><strong>86</strong><span class="trend">Global community</span></div>
+<div class="panel stat"><small>Open access</small><strong>100%</strong><span class="trend">Free to read</span></div>
+</div>
+<div class="layout"><section class="panel"><div class="sectionhead"><h2>Featured research</h2><button class="ghost" onclick="go('library')">View library →</button></div><div class="cards" id="featured"></div></section>
+<div class="rightstack"><section class="panel"><div class="sectionhead"><h2>Quick actions</h2></div><div class="quick"><button onclick="go('submit')">＋ Submit new research</button><button class="secondary" onclick="go('library')">⌕ Explore library</button><button class="secondary" onclick="go('profile')">◉ Complete your profile</button></div></section><section class="panel"><h2 style="font-size:17px">Recent activity</h2><div class="activity"><i class="dot"></i><div><b>New research published</b><br><span class="muted">Climate Policy and Youth Action · 2h ago</span></div></div><div class="activity"><i class="dot"></i><div><b>New researcher joined</b><br><span class="muted">Mira K. · 5h ago</span></div></div><div class="activity"><i class="dot"></i><div><b>Research collection updated</b><br><span class="muted">Education & Society · 1d ago</span></div></div></section></div></div>
+</section>
+<section class="page" id="library"><div class="welcome"><div><div class="eyebrow">OPEN ACCESS</div><h1>Research Library</h1><div class="muted">Explore papers from researchers around the world.</div></div></div><div class="panel"><div class="formgrid"><div class="field"><label>Search title or keyword</label><input id="libSearch" placeholder="e.g. international relations"></div><div class="field"><label>Category</label><select id="libCat"><option>All categories</option><option>International Relations</option><option>Education</option><option>Technology & AI</option><option>Environment</option><option>Economics</option><option>Politics</option><option>Psychology</option><option>Medicine</option><option>Sociology</option><option>History</option><option>Other</option></select></div></div><div class="cards" id="libraryCards"></div></div></section>
+<section class="page" id="researchers"><div class="eyebrow">GLOBAL COMMUNITY</div><h1>Explore Researchers</h1><p class="muted">Meet contributors and discover their work.</p><div class="cards"><article class="paper"><div class="profilehead"><div class="bigavatar">MK</div><div><b>Mira Karim</b><div class="muted">Education · Kazakhstan</div></div></div><p>Research interests: inclusive education, digital learning.</p><span class="pill">12 publications</span></article><article class="paper"><div class="profilehead"><div class="bigavatar">JL</div><div><b>James Lee</b><div class="muted">Technology · Singapore</div></div></div><p>Research interests: AI governance, digital policy.</p><span class="pill">8 publications</span></article><article class="paper"><div class="profilehead"><div class="bigavatar">AN</div><div><b>Amina Noor</b><div class="muted">International Relations · Canada</div></div></div><p>Research interests: global institutions, youth diplomacy.</p><span class="pill">15 publications</span></article></div></section>
+<section class="page" id="submit"><div class="eyebrow">CONTRIBUTE KNOWLEDGE</div><h1>Submit Research</h1><p class="muted">Every registered user can submit research for free. All submissions are reviewed before publication.</p><div class="panel"><form id="submitForm" class="formgrid"><div class="field full"><label>Research title *</label><input required placeholder="Enter the full title"></div><div class="field"><label>Author name(s) *</label><input required placeholder="Author or co-authors"></div><div class="field"><label>Research category *</label><select required><option value="">Select category</option><option>International Relations</option><option>Politics</option><option>Economics</option><option>Education</option><option>Technology & AI</option><option>Environment</option><option>Psychology</option><option>Medicine</option><option>Sociology</option><option>History</option><option>Other</option></select></div><div class="field full"><label>Abstract *</label><textarea required rows="4" placeholder="Summarize your research, methods and key findings"></textarea></div><div class="field full"><label>Keywords</label><input placeholder="Add keywords separated by commas"></div><div class="field full"><label>References / sources</label><textarea rows="3" placeholder="List your references"></textarea></div><div class="field full"><label>Upload research file (PDF)</label><input type="file" accept=".pdf,application/pdf"></div><div class="field full"><label><input type="checkbox" required style="width:auto"> I confirm this is my original work or I have permission to submit it.</label></div><div class="field full"><button type="submit">Send for moderation</button></div></form><div id="submitMsg" class="muted"></div></div></section>
+<section class="page" id="profile"><div class="eyebrow">PERSONAL WORKSPACE</div><h1>My Profile</h1><div class="panel"><div class="profilehead"><div class="bigavatar">A</div><div><h2 style="margin:0">Your researcher profile</h2><div class="muted">Create an account to personalize your profile.</div></div></div><hr style="border-color:var(--line);margin:22px 0"><div class="formgrid"><div class="field"><label>Full name</label><input placeholder="Your name"></div><div class="field"><label>Institution / school</label><input placeholder="Optional"></div><div class="field"><label>Research interests</label><input placeholder="e.g. Education, economics"></div><div class="field"><label>Country</label><input placeholder="Country"></div><div class="field full"><label>About</label><textarea rows="3" placeholder="A short researcher biography"></textarea></div></div><button onclick="showModal('login')">Sign in to save profile</button></div></section>
+<section class="page" id="bookmarks"><div class="eyebrow">YOUR READING LIST</div><h1>Bookmarks</h1><div class="panel empty">Sign in to save research papers and access your reading list across devices.<br><br><button onclick="showModal('login')">Sign in</button></div></section>
+<section class="page" id="notifications"><div class="eyebrow">UPDATES</div><h1>Notifications</h1><div class="panel"><div class="activity"><i class="dot"></i><div><b>Welcome to ResNova</b><br><span class="muted">Your research community starts here.</span></div></div><div class="muted">Sign in to receive submission updates and moderation decisions.</div></div></section>
+<section class="page" id="about"><div class="eyebrow">OUR MISSION</div><h1>About ResNova</h1><div class="panel"><h2>Research without borders.</h2><p class="muted">ResNova is a global, open-access research community designed to help people share ideas, discover knowledge and connect across disciplines and countries.</p><h3>Open to everyone</h3><p class="muted">Any registered user can submit research. Submissions are reviewed before they become publicly available. Reading and publishing are free.</p><h3>Our principles</h3><p class="muted">Accessibility · Research integrity · Respect · Transparency · Global collaboration</p><p>Languages: English · Қазақша · Русский</p></div></section>
+
+
+<div id="contactBox" style="margin-top:24px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+  <div>
+    <div style="font-weight:700;">contact us: <a href="mailto:a34569582@gmail.com">a34569582@gmail.com</a></div>
+  </div>
+</div>
+<footer style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 13px;">founder: Assel Serikbay</footer>
+</main></div></div>
+<div class="modal" id="login"><div class="modalbox"><button class="close" onclick="hideModal()">✕</button><h2>Welcome to ResNova</h2><p class="muted">Sign in or create a free researcher account.</p><div class="field"><label>Email</label><input type="email" placeholder="name@example.com"></div><div class="field"><label>Password</label><input type="password" placeholder="Password"></div><div style="display:flex;gap:9px"><button onclick="alert('Demo preview only — account service is not connected.')">Sign in</button><button class="secondary" onclick="alert('Demo preview only — account service is not connected.')">Create account</button></div><p class="muted" style="font-size:11px">Forgot password? Account recovery will be enabled with the live authentication service.</p></div></div>
+<script>
+const papers=[
+{title:"Youth Participation in Global Governance",cat:"International Relations",author:"Mira Karim",desc:"Exploring how young people contribute to international institutions and policy dialogue.",date:"2026"},
+{title:"Digital Learning and Equal Opportunity",cat:"Education",author:"Amina Noor",desc:"A study of access, inclusion and digital learning opportunities.",date:"2026"},
+{title:"Artificial Intelligence and Public Policy",cat:"Technology & AI",author:"James Lee",desc:"Key governance questions raised by emerging artificial intelligence systems.",date:"2025"},
+{title:"Climate Action and Local Communities",cat:"Environment",author:"Nora Patel",desc:"Community-led responses to environmental challenges.",date:"2025"},
+{title:"Trade Cooperation in Emerging Economies",cat:"Economics",author:"Daniel Kim",desc:"A comparative overview of regional economic cooperation.",date:"2025"},
+{title:"Media Literacy Among Teenagers",cat:"Sociology",author:"Sara Ahmed",desc:"Understanding information evaluation and critical media literacy.",date:"2025"}
+];
+function card(p){return `<article class="paper"><span class="pill">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p><div class="meta"><span>${p.author}</span><span>${p.date} · Open access</span></div><div style="display:flex;gap:8px;margin-top:13px"><button class="ghost" onclick="alert('Demo preview: full paper reader will be connected to the research database.')">Read abstract</button><button class="ghost" onclick="alert('Sign in required in the live version to bookmark papers.')">☆ Save</button></div></article>`}
+function render(){let q=(document.getElementById('libSearch')?.value||'').toLowerCase(),c=document.getElementById('libCat')?.value||'All categories';let list=papers.filter(p=>(c==='All categories'||p.cat===c)&&(p.title+' '+p.desc+' '+p.author).toLowerCase().includes(q));document.getElementById('featured').innerHTML=papers.slice(0,4).map(card).join('');document.getElementById('libraryCards').innerHTML=list.map(card).join('')||'<div class="empty">No research matches your search.</div>'}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function showModal(id){document.getElementById(id).classList.add('show')}function hideModal(){document.getElementById('login').classList.remove('show')}
+document.getElementById('libSearch').addEventListener('input',render);document.getElementById('libCat').addEventListener('change',render);
+document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){go('library');document.getElementById('libSearch').value=e.target.value;render()}});
+document.getElementById('submitForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('submitMsg').textContent='Demo only: submission form is visible, but the research has not been uploaded to a live database.';});
+
+const uiTranslations = {
+en: {
+"nav.overview":"Overview","nav.library":"Research Library","nav.researchers":"Researchers","nav.submit":"Submit Research","nav.profile":"My Profile","nav.bookmarks":"Bookmarks","nav.notifications":"Notifications","nav.about":"About ResNova","nav.admin":"Admin Panel",
+"nav.workspace":"WORKSPACE","nav.personal":"PERSONAL","nav.platform":"PLATFORM",
+"search":"Search research, topics, authors…","signin":"Sign in","welcome":"Research without borders.","welcomeSub":"Discover knowledge. Share ideas. Connect researchers worldwide.","submitBtn":"＋ Submit research","featured":"Featured research","viewLibrary":"View library →","quick":"Quick actions","newResearch":"＋ Submit new research","explore":"⌕ Explore library","completeProfile":"◉ Complete your profile","activity":"Recent activity","published":"Published research","researchersStat":"Researchers","countries":"Countries","openAccess":"Open access",
+"libraryTitle":"Research Library","librarySub":"Explore papers from researchers around the world.","searchTitle":"Search title or keyword","category":"Category","researchersTitle":"Explore Researchers","researchersSub":"Meet contributors and discover their work.",
+"submitTitle":"Submit Research","submitSub":"Every registered user can submit research for free. All submissions are reviewed before publication.","researchTitle":"Research title *","author":"Author name(s) *","categoryRequired":"Research category *","selectCategory":"Select category","abstract":"Abstract *","abstractHint":"Summarize your research, methods and key findings","keywords":"Keywords","keywordsHint":"Add keywords separated by commas","references":"References / sources","referencesHint":"List your references","upload":"Upload research file (PDF)","original":"I confirm this is my original work or I have permission to submit it.","send":"Send for moderation",
+"profileTitle":"My Profile","profileSub":"Create an account to personalize your profile.","fullName":"Full name","institution":"Institution / school","institutionHint":"Optional","interests":"Research interests","country":"Country","about":"About","bioHint":"A short researcher biography","saveProfile":"Sign in to save profile",
+"bookmarksTitle":"Bookmarks","bookmarksSub":"Sign in to save research papers and access your reading list across devices.","notificationsTitle":"Notifications","notificationsSub":"Sign in to receive submission updates and moderation decisions.",
+"mission":"OUR MISSION","aboutTitle":"About ResNova","missionTitle":"Research without borders.","aboutText":"ResNova is a global, open-access research community designed to help people share ideas, discover knowledge and connect across disciplines and countries.","openToEveryone":"Open to everyone","openText":"Any registered user can submit research. Submissions are reviewed before they become publicly available. Reading and publishing are free.","principles":"Our principles","principlesText":"Accessibility · Research integrity · Respect · Transparency · Global collaboration",
+"management":"PLATFORM MANAGEMENT","adminTitle":"Admin Panel","adminSub":"Illustrative administrator workspace. Access must be restricted to authorized moderators.","pending":"Pending review","approved":"Approved","revision":"Revision requested","reports":"Reports","queue":"Moderation queue","demoData":"Demo data","research":"Research","authorCol":"Author","submitted":"Submitted","status":"Status","action":"Action","review":"Review",
+"previewNotice":"Preview version: sample statistics, researcher profiles and moderation records are illustrative. Account creation, shared database, real PDF storage, live moderation, bookmarks and notifications will work after backend integration.",
+"modalTitle":"Welcome to ResNova","modalSub":"Sign in or create a free researcher account.","email":"Email","password":"Password","create":"Create account","forgot":"Forgot password? Account recovery will be enabled with the live authentication service.",
+"recent1":"New research published","recent2":"New researcher joined","recent3":"Research collection updated","read":"Read abstract","save":"☆ Save","empty":"No research matches your search."
+},
+kz: {
+"nav.overview":"Шолу","nav.library":"Зерттеулер кітапханасы","nav.researchers":"Зерттеушілер","nav.submit":"Зерттеу жіберу","nav.profile":"Менің профилім","nav.bookmarks":"Таңдаулылар","nav.notifications":"Хабарламалар","nav.about":"ResNova туралы","nav.admin":"Әкімші панелі",
+"nav.workspace":"ЖҰМЫС АЙМАҒЫ","nav.personal":"ЖЕКЕ БӨЛІМ","nav.platform":"ПЛАТФОРМА",
+"search":"Зерттеу, тақырып немесе авторды іздеу…","signin":"Кіру","welcome":"Шекарасыз зерттеу.","welcomeSub":"Білімді ашыңыз. Идеялармен бөлісіңіз. Әлем зерттеушілерін байланыстырыңыз.","submitBtn":"＋ Зерттеу жіберу","featured":"Таңдаулы зерттеулер","viewLibrary":"Кітапхананы ашу →","quick":"Жылдам әрекеттер","newResearch":"＋ Жаңа зерттеу жіберу","explore":"⌕ Кітапхананы қарау","completeProfile":"◉ Профильді толтыру","activity":"Соңғы әрекеттер","published":"Жарияланған зерттеу","researchersStat":"Зерттеушілер","countries":"Елдер","openAccess":"Ашық қолжетімділік",
+"libraryTitle":"Зерттеулер кітапханасы","librarySub":"Әлем зерттеушілерінің ғылыми жұмыстарын қараңыз.","searchTitle":"Тақырып немесе кілтсөз бойынша іздеу","category":"Санат","researchersTitle":"Зерттеушілермен танысу","researchersSub":"Авторлармен танысып, олардың жұмыстарын ашыңыз.",
+"submitTitle":"Зерттеу жіберу","submitSub":"Кез келген тіркелген қолданушы зерттеуді тегін жібере алады. Барлық жұмыстар жарияланар алдында тексеріледі.","researchTitle":"Зерттеу тақырыбы *","author":"Автор(лар)дың аты-жөні *","categoryRequired":"Зерттеу санаты *","selectCategory":"Санатты таңдаңыз","abstract":"Қысқаша мазмұны *","abstractHint":"Зерттеуіңізді, әдістерін және негізгі нәтижелерін қысқаша сипаттаңыз","keywords":"Кілтсөздер","keywordsHint":"Кілтсөздерді үтір арқылы бөліңіз","references":"Дереккөздер / әдебиеттер","referencesHint":"Пайдаланылған дереккөздерді көрсетіңіз","upload":"Зерттеу файлын жүктеу (PDF)","original":"Бұл жұмыстың авторы өзім екенін немесе оны жіберуге рұқсатым бар екенін растаймын.","send":"Модерацияға жіберу",
+"profileTitle":"Менің профилім","profileSub":"Профильді баптау үшін аккаунт ашыңыз.","fullName":"Толық аты-жөні","institution":"Оқу орны / мекеме","institutionHint":"Міндетті емес","interests":"Зерттеу қызығушылықтары","country":"Ел","about":"Өзіңіз туралы","bioHint":"Зерттеуші туралы қысқаша ақпарат","saveProfile":"Профильді сақтау үшін кіріңіз",
+"bookmarksTitle":"Таңдаулылар","bookmarksSub":"Зерттеулерді сақтап, кез келген құрылғыдан оқу тізіміне қол жеткізу үшін кіріңіз.","notificationsTitle":"Хабарламалар","notificationsSub":"Жіберген жұмыстарыңыз бен модерация шешімдері туралы хабарлама алу үшін кіріңіз.",
+"mission":"БІЗДІҢ МАҚСАТЫМЫЗ","aboutTitle":"ResNova туралы","missionTitle":"Шекарасыз зерттеу.","aboutText":"ResNova — адамдарға идеялармен бөлісуге, білім ашуға және елдер мен ғылыми салалар арасында байланыс орнатуға көмектесетін ашық жаһандық зерттеу қауымдастығы.","openToEveryone":"Барлығына ашық","openText":"Кез келген тіркелген қолданушы зерттеу жібере алады. Жұмыстар ашық жарияланбас бұрын тексеріледі. Оқу және жариялау тегін.","principles":"Қағидаттарымыз","principlesText":"Қолжетімділік · Ғылыми адалдық · Құрмет · Ашықтық · Халықаралық ынтымақтастық",
+"management":"ПЛАТФОРМАНЫ БАСҚАРУ","adminTitle":"Әкімші панелі","adminSub":"Әкімші жұмыс кеңістігінің үлгісі. Оған тек рұқсаты бар модераторлар кіре алады.","pending":"Тексеруді күтуде","approved":"Мақұлданды","revision":"Түзету сұралды","reports":"Шағымдар","queue":"Модерация кезегі","demoData":"Демо деректер","research":"Зерттеу","authorCol":"Автор","submitted":"Жіберілген күні","status":"Мәртебе","action":"Әрекет","review":"Тексеру",
+"previewNotice":"Алдын ала қарау нұсқасы: статистика, зерттеушілер профилі және модерация жазбалары — үлгі деректер. Аккаунттар, ортақ дерекқор, PDF сақтау, нақты модерация, таңдаулылар мен хабарламалар сервер қосылғаннан кейін жұмыс істейді.",
+"modalTitle":"ResNova-ға қош келдіңіз","modalSub":"Кіріңіз немесе тегін зерттеуші аккаунтын ашыңыз.","email":"Электрондық пошта","password":"Құпиясөз","create":"Аккаунт ашу","forgot":"Құпиясөзді ұмыттыңыз ба? Аккаунтты қалпына келтіру нақты авторизация қосылғанда іске қосылады.",
+"recent1":"Жаңа зерттеу жарияланды","recent2":"Жаңа зерттеуші қосылды","recent3":"Зерттеулер жинағы жаңартылды","read":"Қысқаша мазмұнын оқу","save":"☆ Сақтау","empty":"Іздеуіңізге сәйкес зерттеу табылмады."
+},
+ru: {
+"nav.overview":"Обзор","nav.library":"Библиотека исследований","nav.researchers":"Исследователи","nav.submit":"Отправить исследование","nav.profile":"Мой профиль","nav.bookmarks":"Закладки","nav.notifications":"Уведомления","nav.about":"О ResNova","nav.admin":"Панель администратора",
+"nav.workspace":"РАБОЧАЯ ОБЛАСТЬ","nav.personal":"ЛИЧНОЕ","nav.platform":"ПЛАТФОРМА",
+"search":"Поиск исследований, тем и авторов…","signin":"Войти","welcome":"Исследования без границ.","welcomeSub":"Открывайте знания. Делитесь идеями. Объединяйте исследователей мира.","submitBtn":"＋ Отправить исследование","featured":"Избранные исследования","viewLibrary":"Открыть библиотеку →","quick":"Быстрые действия","newResearch":"＋ Отправить исследование","explore":"⌕ Открыть библиотеку","completeProfile":"◉ Заполнить профиль","activity":"Последние действия","published":"Опубликованные исследования","researchersStat":"Исследователи","countries":"Страны","openAccess":"Открытый доступ",
+"libraryTitle":"Библиотека исследований","librarySub":"Изучайте научные работы исследователей со всего мира.","searchTitle":"Поиск по названию или ключевому слову","category":"Категория","researchersTitle":"Исследователи","researchersSub":"Знакомьтесь с авторами и их работами.",
+"submitTitle":"Отправить исследование","submitSub":"Любой зарегистрированный пользователь может бесплатно отправить исследование. Все работы проходят проверку перед публикацией.","researchTitle":"Название исследования *","author":"Имя автора(ов) *","categoryRequired":"Категория исследования *","selectCategory":"Выберите категорию","abstract":"Аннотация *","abstractHint":"Кратко опишите исследование, методы и основные результаты","keywords":"Ключевые слова","keywordsHint":"Разделяйте ключевые слова запятыми","references":"Источники / литература","referencesHint":"Укажите использованные источники","upload":"Загрузить файл исследования (PDF)","original":"Подтверждаю, что это моя оригинальная работа или у меня есть разрешение на её отправку.","send":"Отправить на модерацию",
+"profileTitle":"Мой профиль","profileSub":"Создайте аккаунт, чтобы настроить профиль.","fullName":"Полное имя","institution":"Учебное заведение / организация","institutionHint":"Необязательно","interests":"Научные интересы","country":"Страна","about":"О себе","bioHint":"Краткая информация об исследователе","saveProfile":"Войдите, чтобы сохранить профиль",
+"bookmarksTitle":"Закладки","bookmarksSub":"Войдите, чтобы сохранять исследования и открывать список чтения на разных устройствах.","notificationsTitle":"Уведомления","notificationsSub":"Войдите, чтобы получать обновления о публикациях и решениях модерации.",
+"mission":"НАША МИССИЯ","aboutTitle":"О ResNova","missionTitle":"Исследования без границ.","aboutText":"ResNova — глобальное исследовательское сообщество с открытым доступом, созданное для обмена идеями, поиска знаний и сотрудничества между странами и научными направлениями.","openToEveryone":"Открыто для всех","openText":"Любой зарегистрированный пользователь может отправить исследование. Перед публикацией работы проходят проверку. Чтение и публикация бесплатны.","principles":"Наши принципы","principlesText":"Доступность · Научная добросовестность · Уважение · Прозрачность · Международное сотрудничество",
+"management":"УПРАВЛЕНИЕ ПЛАТФОРМОЙ","adminTitle":"Панель администратора","adminSub":"Демонстрационная рабочая область администратора. Доступ должен быть только у уполномоченных модераторов.","pending":"Ожидают проверки","approved":"Одобрено","revision":"Запрошены исправления","reports":"Жалобы","queue":"Очередь модерации","demoData":"Демо-данные","research":"Исследование","authorCol":"Автор","submitted":"Отправлено","status":"Статус","action":"Действие","review":"Проверить",
+"previewNotice":"Предварительная версия: статистика, профили исследователей и записи модерации являются примерами. Аккаунты, общая база данных, хранение PDF, реальная модерация, закладки и уведомления заработают после подключения серверной части.",
+"modalTitle":"Добро пожаловать в ResNova","modalSub":"Войдите или создайте бесплатный аккаунт исследователя.","email":"Электронная почта","password":"Пароль","create":"Создать аккаунт","forgot":"Забыли пароль? Восстановление аккаунта будет доступно после подключения авторизации.",
+"recent1":"Опубликовано новое исследование","recent2":"Присоединился новый исследователь","recent3":"Обновлена подборка исследований","read":"Читать аннотацию","save":"☆ Сохранить","empty":"По вашему запросу ничего не найдено."
+}};
+function applyLanguage(code){
+ const t=uiTranslations[code]||uiTranslations.en;
+ const set=(sel,key)=>{const el=document.querySelector(sel);if(el&&t[key])el.textContent=t[key]};
+ const navKeys=[['[data-page="home"] .txt','nav.overview'],['[data-page="library"] .txt','nav.library'],['[data-page="researchers"] .txt','nav.researchers'],['[data-page="submit"] .txt','nav.submit'],['[data-page="profile"] .txt','nav.profile'],['[data-page="bookmarks"] .txt','nav.bookmarks'],['[data-page="notifications"] .txt','nav.notifications'],['[data-page="about"] .txt','nav.about'],['[data-page="admin"] .txt','nav.admin']];
+ navKeys.forEach(x=>set(x[0],x[1]));
+ const labels=[['.navlabel:nth-of-type(1)','nav.workspace'],['.navlabel:nth-of-type(2)','nav.personal'],['.navlabel:nth-of-type(3)','nav.platform']];
+ labels.forEach(x=>set(x[0],x[1]));
+ set('#globalSearch','search');
+ document.querySelector('.topright .ghost').textContent=t.signin;
+ set('#home .welcome h1','welcome');set('#home .welcome .muted','welcomeSub');
+ document.querySelector('#home .welcome button').textContent=t.submitBtn;
+ set('#home .layout > section .sectionhead h2','featured');
+ document.querySelector('#home .layout > section .sectionhead button').textContent=t.viewLibrary;
+ set('#home .rightstack .sectionhead h2','quick');
+ const quick=document.querySelectorAll('#home .quick button');[t.newResearch,t.explore,t.completeProfile].forEach((v,i)=>{if(quick[i])quick[i].textContent=v});
+ set('#home .rightstack section:nth-child(2) h2','activity');
+ const statLabels=document.querySelectorAll('#home .stat small');[t.published,t.researchersStat,t.countries,t.openAccess].forEach((v,i)=>{if(statLabels[i])statLabels[i].textContent=v});
+ set('#library h1','libraryTitle');set('#library .welcome .muted','librarySub');set('#libSearch','searchTitle');set('#libCat option','category');
+ set('#researchers h1','researchersTitle');set('#researchers > .muted','researchersSub');
+ set('#submit h1','submitTitle');set('#submit > .muted','submitSub');
+ const submitLabels=document.querySelectorAll('#submitForm .field label');[t.researchTitle,t.author,t.categoryRequired,t.abstract,t.keywords,t.references,t.upload].forEach((v,i)=>{if(submitLabels[i])submitLabels[i].textContent=v});
+ const submitInputs=document.querySelectorAll('#submitForm input:not([type=file]):not([type=checkbox]),#submitForm textarea');const hints=[null,null,null,t.abstractHint,t.keywordsHint,t.referencesHint];submitInputs.forEach((el,i)=>{if(hints[i])el.placeholder=hints[i]});
+ const submitSelect=document.querySelector('#submitForm select');if(submitSelect)submitSelect.options[0].text=t.selectCategory;
+ const original=document.querySelector('#submitForm .field.full label');if(original)original.lastChild.textContent=' '+t.original;
+ const submitButton=document.querySelector('#submitForm button');if(submitButton)submitButton.textContent=t.send;
+ set('#profile h1','profileTitle');set('#profile .profilehead + hr','profileSub');
+ const profileLabels=document.querySelectorAll('#profile .field label');[t.fullName,t.institution,t.interests,t.country,t.about].forEach((v,i)=>{if(profileLabels[i])profileLabels[i].textContent=v});
+ const profileInputs=document.querySelectorAll('#profile input,#profile textarea');if(profileInputs[1])profileInputs[1].placeholder=t.institutionHint;if(profileInputs[4])profileInputs[4].placeholder=t.bioHint;
+ set('#profile .panel button','saveProfile');
+ set('#bookmarks h1','bookmarksTitle');set('#bookmarks .empty','bookmarksSub');
+ set('#notifications h1','notificationsTitle');set('#notifications .pageSub','notificationsSub');
+ set('#about .eyebrow','mission');set('#about h1','aboutTitle');set('#about .panel h2','missionTitle');
+ const aboutPs=document.querySelectorAll('#about .panel p');if(aboutPs[0])aboutPs[0].textContent=t.aboutText;if(aboutPs[1])aboutPs[1].textContent=t.openText;if(aboutPs[2])aboutPs[2].textContent=t.principlesText;
+ const aboutHs=document.querySelectorAll('#about .panel h3');if(aboutHs[0])aboutHs[0].textContent=t.openToEveryone;if(aboutHs[1])aboutHs[1].textContent=t.principles;
+ set('#admin .eyebrow','management');set('#admin h1','adminTitle');set('#admin > .muted','adminSub');
+ const adminStats=document.querySelectorAll('#admin .stat small');[t.pending,t.approved,t.revision,t.reports].forEach((v,i)=>{if(adminStats[i])adminStats[i].textContent=v});
+ set('#admin .sectionhead h2','queue');set('#admin .sectionhead .status','demoData');
+ const th=document.querySelectorAll('#admin th');[t.research,t.authorCol,t.submitted,t.status,t.action].forEach((v,i)=>{if(th[i])th[i].textContent=v});
+ document.querySelectorAll('#admin td button').forEach(b=>b.textContent=t.review);
+ const notice=document.querySelector('.notice');if(notice)notice.textContent=t.previewNotice;
+ const modal=document.querySelector('#login .modalbox');if(modal){set('#login h2','modalTitle');set('#login p.muted','modalSub');const labs=modal.querySelectorAll('.field label');if(labs[0])labs[0].textContent=t.email;if(labs[1])labs[1].textContent=t.password;const btns=modal.querySelectorAll('button:not(.close)');if(btns[1])btns[1].textContent=t.signin;if(btns[2])btns[2].textContent=t.create;const p=modal.querySelectorAll('p');if(p[1])p[1].textContent=t.forgot;}
+ render();
+}
+document.getElementById('language').addEventListener('change',e=>{
+ localStorage.setItem('resnova_language',e.target.value);
+ applyLanguage(e.target.value);
+});
+const savedLanguage=localStorage.getItem('resnova_language')||'en';
+document.getElementById('language').value=savedLanguage;
+applyLanguage(savedLanguage);
+
+/* ResNova v6: functional local preview layer.
+   Data is stored only in this browser. It is not shared with other users. */
+(() => {
+  const STORAGE_KEY = "resnova_v6_submissions";
+  const BOOKMARK_KEY = "resnova_v6_bookmarks";
+  const NOTIFY_KEY = "resnova_v6_notifications";
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+  const read = key => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
+  const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+  const lang = () => $("#language")?.value || "en";
+  const words = {
+    en:{pending:"Pending",approved:"Approved",rejected:"Rejected",revision:"Revision Required",save:"Save",saved:"Saved",remove:"Remove",none:"No submissions yet.",notice:"Saved in this browser only. This preview does not upload files or share submissions online.",submitted:"Your research was saved locally and marked Pending. In the live platform, it must be reviewed before publication.",read:"View details",adminDemo:"Demo moderation action",reason:"Add a short note for the author (optional):",updated:"Status updated in this local preview.",bookmarksEmpty:"You have not saved any research yet.",notificationsEmpty:"No notifications yet.",fileTooLarge:"The PDF must be 10 MB or smaller.",pdfOnly:"Please select a PDF file.",missing:"Please complete all required fields."},
+    kz:{pending:"Тексерілуде",approved:"Мақұлданды",rejected:"Қабылданбады",revision:"Түзету қажет",save:"Сақтау",saved:"Сақталды",remove:"Өшіру",none:"Әзірге жіберілген зерттеу жоқ.",notice:"Тек осы браузерде сақталады. Бұл нұсқа файлды серверге жүктемейді және зерттеуді интернетте жарияламайды.",submitted:"Зерттеу осы браузерде сақталып, «Тексерілуде» мәртебесі берілді. Нақты платформада жарияланар алдында модерациядан өтуі керек.",read:"Толығырақ",adminDemo:"Демо модерация әрекеті",reason:"Авторға қысқаша түсініктеме жазыңыз (міндетті емес):",updated:"Мәртебе осы демо-нұсқада жаңартылды.",bookmarksEmpty:"Әзірге сақталған зерттеу жоқ.",notificationsEmpty:"Әзірге хабарлама жоқ.",fileTooLarge:"PDF файлы 10 МБ-тан аспауы керек.",pdfOnly:"PDF файлын таңдаңыз.",missing:"Міндетті жолдарды толтырыңыз."},
+    ru:{pending:"На проверке",approved:"Одобрено",rejected:"Отклонено",revision:"Требуются исправления",save:"Сохранить",saved:"Сохранено",remove:"Удалить",none:"Пока нет отправленных исследований.",notice:"Данные сохраняются только в этом браузере. Эта версия не загружает файлы на сервер и не публикует исследования в интернете.",submitted:"Исследование сохранено локально со статусом «На проверке». В реальной платформе оно должно пройти модерацию до публикации.",read:"Подробнее",adminDemo:"Демо-действие модерации",reason:"Добавьте короткий комментарий автору (необязательно):",updated:"Статус обновлён в локальной демо-версии.",bookmarksEmpty:"Вы ещё не сохранили исследования.",notificationsEmpty:"Пока нет уведомлений.",fileTooLarge:"Размер PDF не должен превышать 10 МБ.",pdfOnly:"Выберите PDF-файл.",missing:"Заполните все обязательные поля."}
+  };
+  const t = key => words[lang()]?.[key] || words.en[key] || key;
+  const statusClass = s => s === "Approved" ? "approved" : s === "Rejected" ? "rejected" : s === "Revision Required" ? "revision" : "pending";
+  const statusText = s => s === "Approved" ? t("approved") : s === "Rejected" ? t("rejected") : s === "Revision Required" ? t("revision") : t("pending");
+  const notify = message => {
+    const items = read(NOTIFY_KEY);
+    items.unshift({message, date:new Date().toLocaleString()});
+    write(NOTIFY_KEY, items.slice(0,30));
+    renderNotifications();
+  };
+
+  // Research cards: bookmark controls now work locally.
+  window.card = function(p) {
+    const saved = read(BOOKMARK_KEY).some(x => x.title === p.title);
+    return `<article class="paper">
+      <span class="pill">${safe(p.cat)}</span><h3>${safe(p.title)}</h3>
+      <p>${safe(p.desc)}</p><div class="meta"><span>${safe(p.author)}</span><span>${safe(p.date)} · Open access</span></div>
+      <div class="card-actions">
+        <button class="ghost" type="button" onclick="window.resnovaDetails('${encodeURIComponent(p.title)}')">${t("read")}</button>
+        <button class="ghost" type="button" onclick="window.resnovaBookmark('${encodeURIComponent(p.title)}')">${saved ? "★ " + t("saved") : "☆ " + t("save")}</button>
+      </div></article>`;
+  };
+
+  window.resnovaBookmark = encoded => {
+    const title = decodeURIComponent(encoded);
+    const all = read(BOOKMARK_KEY);
+    const existing = all.findIndex(x => x.title === title);
+    if (existing >= 0) all.splice(existing,1);
+    else {
+      const p = papers.find(x => x.title === title);
+      if (p) all.push(p);
+    }
+    write(BOOKMARK_KEY, all);
+    render();
+    renderBookmarks();
+  };
+  window.resnovaDetails = encoded => {
+    const title = decodeURIComponent(encoded);
+    const p = papers.find(x => x.title === title);
+    if (p) alert(`${p.title}\n\n${p.desc}\n\nAuthor: ${p.author}\nCategory: ${p.cat}\n\n${t("notice")}`);
+  };
+
+  const localSubmissions = () => read(STORAGE_KEY);
+  function renderQueue() {
+    const host = $("#adminQueueDynamic");
+    if (!host) return;
+    const items = localSubmissions();
+    host.innerHTML = items.length ? items.map((p,i) => `
+      <article class="queue-item">
+        <div class="meta"><span>${safe(p.category)}</span><span class="status ${statusClass(p.status)}">${statusText(p.status)}</span></div>
+        <h3>${safe(p.title)}</h3><p class="muted">${safe(p.author)} · ${safe(p.date)}</p>
+        <p>${safe(p.abstract)}</p>
+        ${p.moderatorNote ? `<p class="inline-note">Moderator note: ${safe(p.moderatorNote)}</p>` : ""}
+        <div class="queue-actions">
+          <button type="button" onclick="window.resnovaModerate(${i},'Approved')">Approve</button>
+          <button class="secondary" type="button" onclick="window.resnovaModerate(${i},'Revision Required')">Request revision</button>
+          <button class="ghost" type="button" onclick="window.resnovaModerate(${i},'Rejected')">Reject</button>
+        </div>
+      </article>`).join("") : `<div class="empty">${t("none")}</div>`;
+  }
+  window.resnovaModerate = (index, status) => {
+    const items = localSubmissions();
+    if (!items[index]) return;
+    const note = prompt(t("reason"), items[index].moderatorNote || "");
+    if (note === null) return;
+    items[index].status = status;
+    items[index].moderatorNote = note.trim();
+    items[index].updatedAt = new Date().toISOString();
+    write(STORAGE_KEY, items);
+    notify(`${items[index].title}: ${statusText(status)}${note.trim() ? " — " + note.trim() : ""}`);
+    renderQueue();
+    renderSubmissionStatus();
+    alert(t("updated"));
+  };
+
+  function renderSubmissionStatus() {
+    const host = $("#mySubmissionStatus");
+    if (!host) return;
+    const items = localSubmissions();
+    host.innerHTML = items.length ? items.map(p => `
+      <div class="activity"><i class="dot"></i><div><b>${safe(p.title)}</b><br>
+      <span class="status ${statusClass(p.status)}">${statusText(p.status)}</span>
+      ${p.moderatorNote ? `<div class="inline-note">${safe(p.moderatorNote)}</div>` : ""}
+      </div></div>`).join("") : `<p class="muted">${t("none")}</p>`;
+  }
+  function renderBookmarks() {
+    const host = $("#bookmarkDynamic");
+    if (!host) return;
+    const items = read(BOOKMARK_KEY);
+    host.innerHTML = items.length ? items.map(p => card(p)).join("") : `<div class="empty">${t("bookmarksEmpty")}</div>`;
+  }
+  function renderNotifications() {
+    const host = $("#notificationsList");
+    if (!host) return;
+    const items = read(NOTIFY_KEY);
+    host.innerHTML = items.length ? items.map(n => `<div class="activity"><i class="dot"></i><div>${safe(n.message)}<br><span class="muted">${safe(n.date)}</span></div></div>`).join("") : `<div class="empty">${t("notificationsEmpty")}</div>`;
+  }
+
+  // Make the submit form save a safe local record and validate PDF type/size.
+  const form = $("#submitForm");
+  if (form) {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const fields = $$("input:not([type=file]):not([type=checkbox]), select, textarea", form);
+      const [title, author, category, abstract, keywords, references] = fields;
+      const file = $('input[type="file"]', form)?.files?.[0];
+      if (!form.reportValidity()) return;
+      if (file && file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        alert(t("pdfOnly")); return;
+      }
+      if (file && file.size > 10 * 1024 * 1024) { alert(t("fileTooLarge")); return; }
+      const record = {
+        title:title.value.trim(), author:author.value.trim(), category:category.value,
+        abstract:abstract.value.trim(), keywords:keywords.value.trim(),
+        references:references.value.trim(), fileName:file?.name || "",
+        status:"Pending", date:new Date().toLocaleDateString(),
+        createdAt:new Date().toISOString()
+      };
+      if (!record.title || !record.author || !record.category || !record.abstract) { alert(t("missing")); return; }
+      const items = localSubmissions();
+      items.unshift(record);
+      write(STORAGE_KEY, items);
+      notify(`${record.title}: ${t("pending")}`);
+      $("#submitMsg").textContent = t("submitted") + " " + t("notice");
+      form.reset();
+      renderQueue();
+      renderSubmissionStatus();
+    }, true);
+  }
+
+  // Add working local sections for saved papers and submission statuses.
+  const bookmarksPage = $("#bookmarks .panel");
+  if (bookmarksPage) bookmarksPage.innerHTML = `<div id="bookmarkDynamic"></div><p class="inline-note">${t("notice")}</p>`;
+  const notificationsPage = $("#notifications .panel");
+  if (notificationsPage) notificationsPage.innerHTML = `<div id="notificationsList"></div><p class="inline-note">${t("notice")}</p>`;
+  const profilePanel = $("#profile .panel");
+  if (profilePanel) {
+    const statusBox = document.createElement("section");
+    statusBox.className = "panel";
+    statusBox.style.marginTop = "16px";
+    statusBox.innerHTML = `<h2 style="font-size:17px">My submissions / Менің зерттеулерім</h2><div id="mySubmissionStatus"></div><p class="inline-note">${t("notice")}</p>`;
+    profilePanel.after(statusBox);
+  }
+  const adminPanel = $("#admin .panel");
+  if (adminPanel) {
+    const q = document.createElement("section");
+    q.className = "panel";
+    q.style.marginTop = "16px";
+    q.innerHTML = `<div class="sectionhead"><h2>Local demo moderation queue</h2><span class="status">Browser only</span></div><div id="adminQueueDynamic"></div><p class="inline-note">${t("adminDemo")}. ${t("notice")}</p>`;
+    adminPanel.after(q);
+  }
+
+  // Search by title, author, description and category; update on typing.
+  const libSearch = $("#libSearch");
+  if (libSearch) libSearch.addEventListener("input", render);
+  const global = $("#globalSearch");
+  if (global) global.addEventListener("input", e => {
+    if ($("#libSearch")) $("#libSearch").value = e.target.value;
+    if ($("#library")?.classList.contains("active")) render();
+  });
+
+  // Close sign-in modal by clicking its backdrop or pressing Escape.
+  const modal = $("#login");
+  if (modal) modal.addEventListener("click", e => { if (e.target === modal) hideModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideModal(); });
+
+  // Keep local demo content in sync when the language changes.
+  $("#language")?.addEventListener("change", () => {
+    render(); renderQueue(); renderBookmarks(); renderNotifications(); renderSubmissionStatus();
+  });
+
+  // Add a clear preview warning to the submission area.
+  const submitPanel = $("#submit .panel");
+  if (submitPanel) {
+    const note = document.createElement("p");
+    note.className = "inline-note";
+    note.textContent = t("notice") + " PDF size limit: 10 MB.";
+    submitPanel.append(note);
+  }
+  render();
+  renderQueue();
+  renderBookmarks();
+  renderNotifications();
+  renderSubmissionStatus();
+})();
+
+</script></body></html>
